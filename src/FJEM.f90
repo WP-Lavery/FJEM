@@ -18,6 +18,7 @@ MODULE FJEM
 
   ! Re-Export FJEM_MATHS exports. !
   public :: pi_, e_
+  PUBLIC :: NEWTON_RAPHSON, NR_CALLBACK_1D
 
   ! Re-Export FJEM_IO exports. !
   public :: file_exists
