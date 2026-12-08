@@ -3,24 +3,16 @@ PROGRAM main
   IMPLICIT NONE
   
   INTEGER, PARAMETER :: FJEMP = FJEM_PRECISION
-<<<<<<< Updated upstream
-  TYPE(shell_argument_reader) :: args
-  TYPE(KeyValuePair) :: kvp_test
+  TYPE(Functor) :: f1
 
-  call args%init()
-  print *, args
-  kvp_test = KeyValuePair("Test Key", -2.3_FJEMP)
-  print *, kvp_test
-  print *, typeName(kvp_test)
-  print *, typeof(kvp_test)
-  print *, typeName(String("Test"))
-  print *, typeof(String("Test"))
-=======
-  TYPE(Dual) :: d1
+  f1 = Functor(some_function)
+  print *, f1%call(Dual([pi_, e_]))
 
-  d1 = Dual([2.0_FJEMP, 3.0_FJEMP])
-  print *, REAL(d1)
-  print *, NILPOTENT(d1)
-  print *, d1
->>>>>>> Stashed changes
+  CONTAINS
+    FUNCTION some_function(x) RESULT(y)
+      TYPE(Dual), INTENT(IN) :: x
+      TYPE(Dual) :: y
+
+      y = x*2
+    END FUNCTION some_function
 END PROGRAM main
