@@ -3,10 +3,14 @@ PROGRAM main
   IMPLICIT NONE
   
   INTEGER, PARAMETER :: FJEMP = FJEM_PRECISION
-  TYPE(Functor) :: f1, f2
+  TYPE(Functor) :: f1
 
   f1 = Functor(some_function)
-  print *, f1%call([Dual(2.0_FJEMP, 3.0_FJEMP), Dual(4.0_FJEMP, 5.0_FJEMP)])
+  print *, Dual(1.0_FJEMP, 2.0_FJEMP)
+  print *, Dual(CMPLX(1.0_FJEMP, 2.0_FJEMP, KIND=FJEMP), 3.0_FJEMP)
+  print *, Dual(1.0_FJEMP, CMPLX(2.0_FJEMP, 3.0_FJEMP, KIND=FJEMP))
+  print *, Dual(CMPLX(1.0_FJEMP, 2.0_FJEMP, KIND=FJEMP), CMPLX(3.0_FJEMP, 4.0_FJEMP, KIND=FJEMP))
+
 
   CONTAINS
     FUNCTION some_function(x) RESULT(y)

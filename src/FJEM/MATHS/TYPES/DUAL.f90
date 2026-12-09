@@ -3,8 +3,8 @@ MODULE FJEM_MATHS_TYPES_DUAL
   IMPLICIT NONE
 
   TYPE, EXTENDS(FJEM_TYPE_WRAPPER) :: Dual
-    REAL(KIND=FJEM_PRECISION) :: real_value
-    REAL(KIND=FJEM_PRECISION) :: nilpotent_value
+    COMPLEX(KIND=FJEM_PRECISION) :: primal
+    COMPLEX(KIND=FJEM_PRECISION) :: tangent
     CONTAINS
       PROCEDURE :: type_id => dual_id
       PROCEDURE :: type_name => dual_name
@@ -16,12 +16,28 @@ MODULE FJEM_MATHS_TYPES_DUAL
     MODULE PROCEDURE set_dual
   END INTERFACE
 
+  INTERFACE PRIMAL
+    MODULE PROCEDURE get_dual_primal
+  END INTERFACE
+
+  INTERFACE TANGENT
+    MODULE PROCEDURE get_dual_tangent
+  END INTERFACE
+
   INTERFACE REAL
     MODULE PROCEDURE get_dual_real
   END INTERFACE
 
   INTERFACE NILPOTENT
     MODULE PROCEDURE get_dual_nilpotent
+  END INTERFACE
+
+  INTERFACE AIMAG
+    MODULE PROCEDURE get_dual_imaginary
+  END INTERFACE
+
+  INTERFACE NILIMAG
+    MODULE PROCEDURE get_dual_nilimag
   END INTERFACE
 
   INTERFACE OPERATOR(+)
@@ -67,21 +83,41 @@ MODULE FJEM_MATHS_TYPES_DUAL
   END INTERFACE
 
   INTERFACE
-    MODULE FUNCTION set_dual(dual_real, dual_nilpotent) RESULT(dual_out)
-      REAL(FJEM_PRECISION), INTENT(IN) :: dual_real
-      REAL(FJEM_PRECISION), INTENT(IN) :: dual_nilpotent
-      TYPE(Dual) :: dual_out
-    END FUNCTION set_dual
+    module function set_dual(dual_primal, dual_tangent) result(dual_out)
+      CLASS(*), intent(in) :: dual_primal
+      CLASS(*), intent(in) :: dual_tangent
+      TYPE(dual) :: dual_out
+    end function set_dual
+    
+    MODULE FUNCTION get_dual_primal(dual_in) RESULT(primal_out)
+      TYPE(Dual), INTENT(IN) :: dual_in
+      COMPLEX(KIND=FJEM_PRECISION) :: primal_out
+    END FUNCTION get_dual_primal
+
+    MODULE FUNCTION get_dual_tangent(dual_in) RESULT(tangent_out)
+      TYPE(Dual), INTENT(IN) :: dual_in
+      COMPLEX(KIND=FJEM_PRECISION) :: tangent_out
+    END FUNCTION get_dual_tangent
     
     MODULE FUNCTION get_dual_real(dual_in) RESULT(real_out)
       TYPE(Dual), INTENT(IN) :: dual_in
       REAL(KIND=FJEM_PRECISION) :: real_out
     END FUNCTION get_dual_real
-
+    
     MODULE FUNCTION get_dual_nilpotent(dual_in) RESULT(nilpotent_out)
       TYPE(Dual), INTENT(IN) :: dual_in
       REAL(KIND=FJEM_PRECISION) :: nilpotent_out
     END FUNCTION get_dual_nilpotent
+    
+    MODULE FUNCTION get_dual_imaginary(dual_in) RESULT(imaginary_out)
+      TYPE(Dual), INTENT(IN) :: dual_in
+      REAL(KIND=FJEM_PRECISION) :: imaginary_out
+    END FUNCTION get_dual_imaginary
+    
+    MODULE FUNCTION get_dual_nilimag(dual_in) RESULT(nilimag_out)
+      TYPE(Dual), INTENT(IN) :: dual_in
+      REAL(KIND=FJEM_PRECISION) :: nilimag_out
+    END FUNCTION get_dual_nilimag
     
     MODULE FUNCTION dual_id(self) RESULT(id)
       CLASS(Dual), INTENT(IN) :: self
