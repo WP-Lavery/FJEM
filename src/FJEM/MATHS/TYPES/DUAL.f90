@@ -82,6 +82,16 @@ MODULE FJEM_MATHS_TYPES_DUAL
     MODULE PROCEDURE real_power_dual
   END INTERFACE
 
+  INTERFACE OPERATOR(==)
+    MODULE PROCEDURE dual_compare_dual
+    MODULE PROCEDURE dual_compare_integer
+    MODULE PROCEDURE integer_compare_dual
+    MODULE PROCEDURE dual_compare_real
+    MODULE PROCEDURE real_compare_dual
+    MODULE PROCEDURE dual_compare_complex
+    MODULE PROCEDURE complex_compare_dual
+  END INTERFACE
+
   INTERFACE
     module function set_dual(dual_primal, dual_tangent) result(dual_out)
       CLASS(*), intent(in) :: dual_primal
@@ -302,5 +312,48 @@ MODULE FJEM_MATHS_TYPES_DUAL
       TYPE(Dual), INTENT(IN) :: dual_in
       TYPE(Dual) :: dual_out
     END FUNCTION real_power_dual
+
+    !-- Comparison Operator(==) Overloading --!
+    MODULE FUNCTION dual_compare_dual(dual1, dual2) RESULT(logical_out)
+      TYPE(Dual), INTENT(IN) :: dual1
+      TYPE(Dual), INTENT(IN) :: dual2
+      LOGICAL :: logical_out
+    END FUNCTION dual_compare_dual
+    
+    MODULE FUNCTION dual_compare_integer(dual_in, integer_in) RESULT(logical_out)
+      TYPE(Dual), INTENT(IN) :: dual_in
+      INTEGER, INTENT(IN) :: integer_in
+      LOGICAL :: logical_out
+    END FUNCTION dual_compare_integer
+    
+    MODULE FUNCTION integer_compare_dual(integer_in, dual_in) RESULT(logical_out)
+      INTEGER, INTENT(IN) :: integer_in
+      TYPE(Dual), INTENT(IN) :: dual_in
+      LOGICAL :: logical_out
+    END FUNCTION integer_compare_dual
+    
+    MODULE FUNCTION dual_compare_real(dual_in, real_in) RESULT(logical_out)
+      TYPE(Dual), INTENT(IN) :: dual_in
+      REAL(KIND=FJEM_PRECISION), INTENT(IN) :: real_in
+      LOGICAL :: logical_out
+    END FUNCTION dual_compare_real
+    
+    MODULE FUNCTION real_compare_dual(real_in, dual_in) RESULT(logical_out)
+      REAL(KIND=FJEM_PRECISION), INTENT(IN) :: real_in
+      TYPE(Dual), INTENT(IN) :: dual_in
+      LOGICAL :: logical_out
+    END FUNCTION real_compare_dual
+    
+    MODULE FUNCTION dual_compare_complex(dual_in, complex_in) RESULT(logical_out)
+      TYPE(Dual), INTENT(IN) :: dual_in
+      COMPLEX(KIND=FJEM_PRECISION), INTENT(IN) :: complex_in
+      LOGICAL :: logical_out
+    END FUNCTION dual_compare_complex
+    
+    MODULE FUNCTION complex_compare_dual(complex_in, dual_in) RESULT(logical_out)
+      COMPLEX(KIND=FJEM_PRECISION), INTENT(IN) :: complex_in
+      TYPE(Dual), INTENT(IN) :: dual_in
+      LOGICAL :: logical_out
+    END FUNCTION complex_compare_dual
   END INTERFACE
 END MODULE FJEM_MATHS_TYPES_DUAL

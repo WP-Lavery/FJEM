@@ -205,14 +205,18 @@ SUBMODULE (FJEM_MATHS_TYPES_DUAL) FJEM_MATHS_TYPES_DUAL_LOGIC
             dual_out = Dual(1, 0)
           !-- Case 1.13: Division by 0 error --!
           ELSE
-            CALL throw_error("Duel Exponent Error: Division by 0")
+            CALL throw_error("Dual Exponent Error: Division by 0")
           END IF
           RETURN
         END IF
 
         !-- Case 1.2: Purely tangent base --!
         IF (w_t == c_zero .AND. w_p%im == 0.0_FJEM_PRECISION) THEN
-          IF (w_p%re >= 0.0_FJEM_PRECISION .AND. AINT(w_p%re) == w_p%re) THEN
+          IF (w_p%re < 0.0_FJEM_PRECISION) THEN
+            CALL throw_error("Dual Exponent Error: Negative exponent of a pure tangent base")
+          ELSE IF (AINT(w_p%re) /= w_p%re) THEN
+            CALL throw_error("Dual Exponent Error: Fractional exponent of a pure tangent base")
+          ELSE
             n_int = NINT(w_p%re)
             SELECT CASE (n_int)
             CASE (0)
@@ -220,12 +224,12 @@ SUBMODULE (FJEM_MATHS_TYPES_DUAL) FJEM_MATHS_TYPES_DUAL_LOGIC
             CASE (1)
               dual_out = Dual(0, z_t)
             CASE DEFAULT
-              dual_out = Dual(0, 0)  
+              dual_out = Dual(0, 0)
             END SELECT
           END IF
           RETURN
         END IF
-        CALL throw_error("Duel Exponent Error: Unclassifiable exponential of a pure tangent base")
+        CALL throw_error("Dual Exponent Error: Unclassifiable exponential of a pure tangent base")
       END IF
 
       dual_out = Dual(z_p ** w_p, (z_p ** w_p) * (((w_p * z_t)/z_p) + (w_t * LOG(z_p))))
@@ -246,4 +250,43 @@ SUBMODULE (FJEM_MATHS_TYPES_DUAL) FJEM_MATHS_TYPES_DUAL_LOGIC
     MODULE PROCEDURE real_power_dual
       dual_out = Dual(real_in, 0) ** dual_in
     END PROCEDURE real_power_dual
+
+    !-- Comparison Operator (==) Overloading --!
+    MODULE PROCEDURE dual_compare_dual
+      IF (REAL(dual1) /= REAL(dual2)) THEN
+        logical_out = .FALSE.
+      ELSE IF (NILPOTENT(dual1) /= NILPOTENT(dual2)) THEN
+        logical_out = .FALSE.
+      ELSE IF (AIMAG(dual1) /= AIMAG(dual2)) THEN
+        logical_out = .FALSE.
+      ELSE IF (NILIMAG(dual1) /= NILIMAG(dual2)) THEN
+        logical_out = .FALSE.
+      ELSE
+        logical_out = .TRUE.
+      END IF
+    END PROCEDURE dual_compare_dual
+
+    MODULE PROCEDURE dual_compare_integer
+      logical_out = dual_in == Dual(integer_in, 0)
+    END PROCEDURE dual_compare_integer
+    
+    MODULE PROCEDURE integer_compare_dual
+      logical_out = Dual(integer_in, 0) == dual_in
+    END PROCEDURE integer_compare_dual
+    
+    MODULE PROCEDURE dual_compare_real
+      logical_out = dual_in == Dual(real_in, 0)
+    END PROCEDURE dual_compare_real
+    
+    MODULE PROCEDURE real_compare_dual
+      logical_out = Dual(real_in, 0) == dual_in
+    END PROCEDURE real_compare_dual
+    
+    MODULE PROCEDURE dual_compare_complex
+      logical_out = dual_in == Dual(complex_in, 0)
+    END PROCEDURE dual_compare_complex
+    
+    MODULE PROCEDURE complex_compare_dual
+      logical_out = Dual(complex_in, 0) == dual_in
+    END PROCEDURE complex_compare_dual
 END SUBMODULE FJEM_MATHS_TYPES_DUAL_LOGIC
