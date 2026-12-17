@@ -6,8 +6,8 @@ maintainer = "william.lavery@jestermultimedia.com"
 copyright = "Copyright 2026, William Lavery"
 [build]
 auto-executables = false
-auto-tests = true
-auto-examples = true
+auto-tests = false
+auto-examples = false
 module-naming = false
 [install]
 library = true
@@ -21,3 +21,12 @@ name = "fjem"
 source-dir = "app"
 main = "main.f90"
 
+[[test]]
+name = "TEST_HEAD"
+source-dir = "test"
+main = "TEST_HEAD.f90"
+
+[[test]]
+name = "DUAL_TEST"
+source-dir = "test/MATHS/TYPES"
+main = "DUAL_TEST.f90"

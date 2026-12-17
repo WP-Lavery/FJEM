@@ -1,0 +1,2 @@
+options test
+options --runner "./test/TEST_RUNNER.sh"
